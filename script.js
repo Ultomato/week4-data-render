@@ -19,7 +19,7 @@ async function init() {
       throw new Error(`HTTP ${res.status}`);
     }
     data = await res.json();
-    // Apply URL filter if present eg ?medium=Digital
+    // Apply URL filter if present eg http://127.0.0.1:5500/index.html?medium=Digital
     const params = new URLSearchParams(location.search);
     const mediumFilter = params.get("medium");
 
@@ -49,6 +49,7 @@ function render(list) {
     const card = document.createElement("div");
     card.className = "card";
     card.style.borderColor = art.color || "#1bb694";
+    card.style.backgroundImage = art.image ? `url(${art.image})` : "none";
 
     card.innerHTML = `
       <h3>${art.title}</h3>

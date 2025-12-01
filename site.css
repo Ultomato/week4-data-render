@@ -48,14 +48,53 @@ h1 {
   gap: 0.75rem;
 }
 
+
 .card {
+  position: relative;
   border: 2px solid #1bb694;
   border-radius: 10px;
   padding: 0.75rem;
-  background: white;
-  box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: white;
+  overflow: hidden;      /* important so blur doesn’t bleed past rounded corners */
+  height: 220px;         /* adjustable; or remove for auto-height */
+  color: white;          /* readable text */
 }
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: inherit;     /* use the same background image JS sets */
+  background-size: cover;
+  background-position: center;
+  filter: blur(6px);             /* amount of blur */
+  transition: filter 0.35s ease; /* smooth hover effect */
+  z-index: 0;                    /* sits behind text */
+}
+.card:hover::before {
+  filter: blur(0);
+}
+
+ .card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.15),
+    rgba(0,0,0,0.55)
+  );
+  z-index: 1;     /* above blur, below text */
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+
+.card > * {
+  position: relative;
+  z-index: 2;     /* top layer */
+}
+
 
 .card:hover {
   transform: translateY(-2px);
